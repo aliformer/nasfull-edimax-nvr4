@@ -105,18 +105,18 @@ LC_ALL=C qemu-arm -L sysroot -strace src/binaries/smbd \
 # want: _llseek(...SEEK_SET) = 0  and no PANIC
 ```
 
-## Minimal TFTP server for flashing (Python)
+## Helper scripts for flashing / device access
 
-The device's busybox tftp client works with any RFC1350 server. A 10-line
-server suffices:
+The repo's `tools/` includes ready-made, path-dynamic helpers (they resolve the
+repo from their own location, so they work from anywhere):
 
-```python
-# tftpd.py — serves ./tftp_root on UDP 1069 (use any port the device can reach)
-import socket, os
-os.chdir("tftp_root")
-s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-s.bind(("0.0.0.0", 1069))
-# ... handle RRQ/WRQ per RFC 1350 (block acks, 512-byte blocks)
-```
+- **`tools/flash.sh`** — end-to-end flash: checksum → TFTP serve → pull on
+  device → `fw-tool -u` → reboot. Defaults: image `release/…_full.bin`,
+  device `NVR_IP=192.168.10.4`, root password `NVR_PASSWORD=toor`,
+  TFTP port `TFTP_PORT=1069`.
+- **`tools/device_ssh.py`** — run any command over SSH with the legacy-crypto
+  option set (`python3 tools/device_ssh.py "pidof smbd"`).
+- **`tools/tftpd.py`** — minimal RFC 1350 TFTP server; serves `<repo>/tftp_root`
+  by default (`python3 tools/tftpd.py [root] [port]`).
 
-or just use `tftpd-hpa` as shown in [INSTALL.md](INSTALL.md).
+or use `tftpd-hpa` as shown in [INSTALL.md](INSTALL.md).

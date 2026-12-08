@@ -27,7 +27,23 @@ running firmware 1.0.0.19. Total time: ~10 minutes.
 
 ---
 
-## 1. Serve the image over TFTP
+## 1. One-command flash (recommended)
+
+The repo ships a helper that does all the steps below (checksum → TFTP → push →
+`fw-tool -u` → reboot). Paths are resolved relative to the repo, so it works from
+anywhere; the device IP defaults to **192.168.10.4**:
+
+```bash
+pip install pexpect
+tools/flash.sh                          # default image, NVR at 192.168.10.4
+NVR_IP=192.168.10.5 tools/flash.sh      # different device
+IMAGE=release/NVR-4_firmware_1.0.0.19_nasfull_samba.bin tools/flash.sh
+NVR_PASSWORD=toor tools/flash.sh        # root password override
+```
+
+Or run the steps manually:
+
+## 1b. Manual: serve the image over TFTP
 
 Start a TFTP server on your host (port 1069 in these examples; any free UDP port
 works) with the firmware file in its root directory:

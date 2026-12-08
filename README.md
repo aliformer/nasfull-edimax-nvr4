@@ -68,8 +68,18 @@ nasfull-edimax-nvr4/
 │   ├── nasfull_fallback_smb.conf
 │   ├── binaries/             ← the patched ARM binaries embedded in the image
 │   └── stock/                ← stock 1.0.0.19 payload (build input)
-└── tools/                    ← binary patchers (stat shim, 64-bit ABI shims, interp)
+└── tools/                    ← binary patchers + flashing/SSH helpers (all path-dynamic)
+    ├── patch_interp.py       ← loader/interpreter fix (reference)
+    ├── patch_stat.py         ← stat64 shim patcher
+    ├── patch_l64.py          ← 64-bit ABI shim patcher
+    ├── flash.sh              ← one-command flash (NVR_IP=192.168.10.4 by default)
+    ├── device_ssh.py         ← run commands on the device (legacy-crypto SSH)
+    └── tftpd.py              ← minimal TFTP server (serves <repo>/tftp_root)
 ```
+
+All helper scripts resolve their paths **relative to the repo itself**, so the
+repository can live anywhere; the NVR's IP (`192.168.10.4`) is the built-in
+default and can be overridden with `NVR_IP=…`.
 
 ## How it works (30-second version)
 

@@ -27,6 +27,14 @@ ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 \
 
 Password: `toor`
 
+**From scripts:** the repo's `tools/device_ssh.py` handles all these options and
+defaults to `root@192.168.10.4` (override with `NVR_IP`/`NVR_PASSWORD`):
+
+```bash
+python3 tools/device_ssh.py "pidof smbd"        # works from any directory
+NVR_IP=192.168.10.5 tools/device_ssh.py "reboot"
+```
+
 **Recommended — `~/.ssh/config` alias:**
 
 ```

@@ -1,0 +1,10 @@
+# Patched binaries embedded in the nasfull firmware images.
+# Compare against md5sum /nasfull/<name> on the device (post-flash check in docs/INSTALL.md).
+# Also included: sha256 for stronger verification.
+#
+# md5     sha256    name
+b45d13b963dfb80654df5dbc307c06af  82c481fe2ee99469ee6ea50c13accf0ebef178f32fed46a6385dd0a4c1462f76  smbd
+48457f34ecf30f408519a29cd3ea3213  0184123c97a556d69d1c5d4e123176b6b8c42969ea869d8577839149a7c1b68f  nmbd
+9db94cf403e94b526fa63eac72a6a26a  492ff06e82650f165e0da015953ace88f0a2d6bff6b2941e7b20c4012a937557  smbpasswd
+f55966fc5b5dd7395e195dcbc0d8e4f8  0f4a7a35d6d86ee5e7d936d8f3f549f95cf6756a29fe1b90e50d8b12114fbe2e  ushare
+9c9316cd86ece8e82fe81f7f77cc7003  58abbaacc703dbdb07bc28f6cfe5dce5bc5debd65fb43cc3b6a1e90c85ea4c2d  mt-daapd

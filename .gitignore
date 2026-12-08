@@ -1,0 +1,24 @@
+# binary patcher backups / intermediates
+*.pre_stat
+*.pre_l64
+*.pre_interp
+*.bak
+
+# build outputs (release/ holds the shipped images; out/ is scratch)
+src/out/
+out/
+
+# python
+__pycache__/
+*.pyc
+
+# qemu / test scratch
+sysroot/
+qemu_test/
+*.core
+nc.root
+
+# editor
+*.swp
+.idea/
+.vscode/

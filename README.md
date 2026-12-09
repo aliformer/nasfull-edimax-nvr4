@@ -53,6 +53,7 @@ Ready-made firmware images are in [`release/`](release/) — including checksums
 | [docs/USAGE.md](docs/USAGE.md) | SSH access (legacy crypto), shares, CasaOS mounting, media servers, boot sequence |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Every failure encountered and its fix (SMB EOF, SSH key-exchange, panics, …) |
 | [docs/TECHNICAL.md](docs/TECHNICAL.md) | The full OABI/EABI story: crash analysis, stat64 layout, code-cave shims |
+| [docs/screenshots/](docs/screenshots/) | Before/after UI captures (stock vs. modernized) |
 | [docs/BUILDING.md](docs/BUILDING.md) | Rebuilding the firmware from source, using the binary patchers |
 
 ## Repository layout

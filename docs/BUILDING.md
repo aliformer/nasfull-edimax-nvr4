@@ -22,8 +22,8 @@ python3 build.py
   NVR-4_firmware_1.0.0.19_nasfull_samba.bin  # Samba only
   ```
 
-- The build is deterministic: same inputs → identical sha256
-  (`2ce7b9fc…` full / `7821b7bc…` samba). The script self-verifies header,
+- The build is deterministic: same inputs → identical sha256 (see
+  `release/SHA256SUMS`). The script self-verifies header,
   CRC trailer, LZMA roundtrip and required tar entries.
 
 Requires Python 3 with only the standard library (lzma, tarfile, zlib).

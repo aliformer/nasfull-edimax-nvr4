@@ -1,56 +1,54 @@
-# Release notes — nasfull-edimax-nvr4 v1.0.0
+# Release notes — nasfull-edimax-nvr4 v1.1.0
 
-**Date:** 2026-12-08 · **Base firmware:** Edimax NVR-4 1.0.0.19 (2012-02-08)
+**Date:** 2026-12-09 · **Base firmware:** Edimax NVR-4 1.0.0.19 (2012-02-08)
 
-First public release. Full NAS services for the Edimax NVR-4 (NVR400), built on
-the stock 1.0.0.19 rootfs with ABI-corrected Samba/UPnP/iTunes binaries.
+Adds the **nasfile** web file manager on top of v1.0.0's full-NAS stack.
+
+## What's new
+
+- **nasfile** (`http://<device>/nasfile/`) — modern browser file manager:
+  - drag & drop uploads (files *and* folders) with progress bars — no SMB
+    client needed for simple transfers
+  - browse / download / rename / delete / create folders on `/nas/public`,
+    `/volume1`, `/volume2`
+  - own login (same credentials as the web UI, validated against the device's
+    user store); session-cookie auth on every endpoint incl. the CGI transports
+- Transfers deliberately bypass PHP 4.4.7 FastCGI (control requests only):
+  uploads/downloads run as per-request CGI processes — immune to the state
+  wedging observed on this device's lighttpd/PHP combination
+- Path parameters are hex-encoded with an awk decoder (device busybox lacks
+  `base64`/`tr`)
 
 ## Files in this release
 
 | File | Size | sha256 (first 16) |
 |---|---|---|
-| `NVR-4_firmware_1.0.0.19_nasfull_full.bin` | 7,159,812 B | `2ce7b9fcdd683a45…` |
-| `NVR-4_firmware_1.0.0.19_nasfull_samba.bin` | 6,897,668 B | `7821b7bc86d0b14b…` |
+| `NVR-4_firmware_1.0.0.19_nasfull_full.bin` | 7,168,004 B | `1c152b4eaba50fe6…` |
+| `NVR-4_firmware_1.0.0.19_nasfull_samba.bin` | 6,905,860 B | `f49ae8b92506578d…` |
 | `SHA256SUMS` | — | checksums for both images |
 
-- **full** — Samba (smbd/nmbd/smbpasswd) + mt-daapd (iTunes/DAAP) + ushare (UPnP-AV)
-- **samba** — Samba only (media servers omitted from the image)
+Both flashed identically with `fw-tool -u` (docs/INSTALL.md). The **full**
+variant includes Samba + mt-daapd + ushare + nasfile; the **samba** variant
+includes Samba + nasfile only.
 
-Both are flashed identically with `fw-tool -u` (see docs/INSTALL.md). Full
-checksums in `SHA256SUMS`.
+## v1.0.0 features (still included)
 
-## Included components
-
-- Samba 3.0.20 (smbd 3.0.20, nmbd, smbpasswd) — **stat64 + 64-bit-ABI shims**
-- ushare 1.0 — stat64 + `lseek64`/`fseeko64` shims
-- mt-daapd — loader-neutralized (no ABI shims required)
-- `libiconv.so.2`, `libuniversalchardet.so` (charsets for the Samba config)
-- Boot integration: `init/rcS` hook + `/root/script/nasfull.sh`
-  (user sync, config generation, service launch, media-server gating via
-  `ITUNES_SERVER`/`UPNP_SERVER` in `/nas/conf/setup.conf`)
+- Samba 3.0.20 with stat64 + 64-bit-ABI shims (file serving works, correct
+  sizes, byte-exact transfers)
+- smbpasswd boot-time user sync; mt-daapd / ushare media servers (disabled by
+  default via `ITUNES_SERVER`/`UPNP_SERVER` in `/nas/conf/setup.conf`)
 
 ## Verified on hardware
 
-- Ports 139/445 listening; protocol-level SMB1 negotiation + auth
-- Directory listings show true file sizes; 300 KB/2 MB/5 MB/64 KB-boundary
-  uploads and downloads byte-exact
-- smbpasswd user sync at boot (admin account); add/delete verified
-- secrets.tdb (machine SID) created correctly — the operation that panicked
-  with stock-adjacent binaries
-- ushare:49200 / mt-daapd:3689 listening when enabled
-- Two consecutive clean reboots; web UI restore round-trip; zero PANICs
+- Flash via `fw-tool -u` (`real_size 7168000`), clean reboot
+- nasfile UI served after reboot from the freshly flashed rootfs
+- API end-to-end: login/list/mkdir/rename/delete; 8 MB × 6 sequential uploads
+  byte-exact (PHP transport); 2 MB and 3 × 2 MB chunk uploads byte-exact via
+  CGI; downloads byte-exact on both transports
+- SMB1 auth + shares intact after upgrade (in-place, config untouched)
 
 ## Known limitations
 
-- SMB1/NT1 only (Samba 3.0.20 predates SMB2). Clients must use
-  `vers=1.0`/`-m NT1`; modern Windows needs the SMB1 feature enabled.
-- Media servers ship disabled; enable via `/nas/conf/setup.conf`.
-- `nasfull.sh` log entries written before the jffs2 `/etc` mount may be lost
-  to a shadowed RAM copy (cosmetic).
-- No SMB2 support possible without a Samba rebuild for this platform.
-
-## Upgrade / rollback
-
-- Rollback: flash the stock `edimax_img_20120208_1.0.0.19.bin` with `fw-tool -u`.
-- Config cleanup: web UI restore with a `backup.tar.gz` taken from the backup
-  page; Samba regenerates at next boot.
+- `/nas/public` lives on the 62 MB RAM rootfs — test-only, not persistent;
+  real storage targets are `/volume1`/`/volume2` (created by the disk wizard)
+- HTTP only (no TLS); SMB1/NT1 only; media servers ship disabled

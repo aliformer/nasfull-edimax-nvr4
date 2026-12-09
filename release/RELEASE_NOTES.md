@@ -9,6 +9,7 @@ Tree-view sidebar in nasfile (lazy folder expand) + session-bootstrap fix on pag
 - **nasfile** (`http://<device>/nasfile/`) — modern browser file manager:
   - drag & drop uploads (files *and* folders) with progress bars — no SMB
     client needed for simple transfers
+  - **tree-view sidebar** with lazy folder expansion (v1.1.2)
   - browse / download / rename / delete / create folders on `/nas/public`,
     `/volume1`, `/volume2`
   - own login (same credentials as the web UI, validated against the device's

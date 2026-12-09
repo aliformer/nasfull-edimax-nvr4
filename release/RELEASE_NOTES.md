@@ -1,8 +1,8 @@
-# Release notes — nasfull-edimax-nvr4 v1.1.0
+# Release notes — nasfull-edimax-nvr4 v1.1.2
 
-**Date:** 2026-12-09 · **Base firmware:** Edimax NVR-4 1.0.0.19 (2012-02-08)
+**Date:** 2026-12-10 · **Base firmware:** Edimax NVR-4 1.0.0.19 (2012-02-08)
 
-Adds the **nasfile** web file manager on top of v1.0.0's full-NAS stack.
+Tree-view sidebar in nasfile (lazy folder expand) + session-bootstrap fix on page reload.
 
 ## What's new
 
@@ -23,8 +23,8 @@ Adds the **nasfile** web file manager on top of v1.0.0's full-NAS stack.
 
 | File | Size | sha256 (first 16) |
 |---|---|---|
-| `NVR-4_firmware_1.0.0.19_nasfull_full.bin` | 7,168,004 B | `1c152b4eaba50fe6…` |
-| `NVR-4_firmware_1.0.0.19_nasfull_samba.bin` | 6,905,860 B | `f49ae8b92506578d…` |
+| `NVR-4_firmware_1.0.0.19_nasfull_full.bin` | 7,168,004 B | `d88ef75ac518eb46…` |
+| `NVR-4_firmware_1.0.0.19_nasfull_samba.bin` | 6,909,956 B | `d6217435b610ba45…` |
 | `SHA256SUMS` | — | checksums for both images |
 
 Both flashed identically with `fw-tool -u` (docs/INSTALL.md). The **full**

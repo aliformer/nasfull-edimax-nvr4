@@ -64,6 +64,19 @@ tr:hover .acts{opacity:1}
 .up.done .bar i{background:var(--acc2)}
 .up.fail .nm{color:var(--danger)}
 .top-actions{display:flex;gap:8px}
+/* layout with tree sidebar */
+.wrap{display:flex;min-height:calc(100vh - 110px)}
+aside{width:240px;flex:0 0 240px;border-right:1px solid var(--line);padding:10px 0 80px;overflow:auto;font-size:13px}
+@media (max-width:760px){aside{display:none}}
+.tnode{padding:5px 10px 5px 0;display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--dim);border-left:3px solid transparent}
+.tnode:hover{background:var(--panel2);color:var(--txt)}
+.tnode.cur{border-left-color:var(--acc);color:var(--txt);background:var(--panel2)}
+.chev{width:16px;height:16px;flex:0 0 16px;text-align:center;opacity:.6}
+.chev:hover{opacity:1}
+.chev.open{transform:rotate(90deg)}
+.tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tul{display:block}
+.subtree.hide{display:none}
 </style>
 </head>
 <body>
@@ -92,11 +105,16 @@ tr:hover .acts{opacity:1}
     <button class="ghost" onclick="dologout()">Log out</button>
   </header>
   <div class="tabs" id="tabs"></div>
-  <div class="crumbs" id="crumbs"></div>
-  <main>
-    <table><tbody id="rows"></tbody></table>
-    <div class="empty" id="empty">Empty directory — drop files here to upload</div>
-  </main>
+  <div class="wrap">
+    <aside id="tree"></aside>
+    <div style="flex:1;min-width:0">
+      <div class="crumbs" id="crumbs"></div>
+      <main>
+        <table><tbody id="rows"></tbody></table>
+        <div class="empty" id="empty">Empty directory — drop files here to upload</div>
+      </main>
+    </div>
+  </div>
   <input type="file" id="fileInput" multiple style="display:none">
   <div id="ups"><div class="t">Uploads</div><div id="uplist"></div></div>
 </div>
@@ -132,7 +150,50 @@ function startApp(){
     var b=document.createElement('div'); b.className='tab'; b.textContent=r; b.dataset.root=r;
     b.onclick=function(){CUR=r;render()}; $('tabs').appendChild(b);
   });
+  treeRoot();
   render();
+}
+/* ---- tree view (lazy expand on click, loads child dirs via op=list) ---- */
+function treeRoot(){
+  var t=$('tree'); t.innerHTML='';
+  ROOTS.forEach(function(r){ addTreeNode(t,r,r,0) });
+  paintTree();
+}
+function addTreeNode(container,path,label,depth){
+  var row=document.createElement('div');
+  row.className='tnode'; row.dataset.path=path;
+  row.style.paddingLeft=(10+depth*14)+'px';
+  var chev=document.createElement('span'); chev.className='chev'; chev.textContent='▸';
+  var name=document.createElement('span'); name.className='tname'; name.textContent=label;
+  var sub=document.createElement('div'); sub.className='subtree hide';
+  row.appendChild(chev); row.appendChild(name);
+  container.appendChild(row); container.appendChild(sub);
+  row.onclick=function(){CUR=path;render()};
+  chev.onclick=function(ev){
+    ev.stopPropagation();
+    if(sub.classList.contains('hide')){
+      if(!sub.dataset.loaded){
+        sub.dataset.loaded='1';
+        fetch(api+'?op=list&dir='+encodeURIComponent(path)+'&tok='+TOK).then(function(r){return r.json()}).then(function(j){
+          if(j.ok){
+            j.dirs.sort(function(a,b){return a.name<b.name?-1:1}).forEach(function(e){
+              addTreeNode(sub,path.replace(/\/$/,'')+'/'+e.name,e.name,depth+1);
+            });
+          } else {
+            var m=document.createElement('div'); m.className='tnode';
+            m.style.paddingLeft=(10+(depth+1)*14)+'px'; m.textContent='—'; sub.appendChild(m);
+          }
+          paintTree();
+        });
+      }
+      sub.classList.remove('hide'); chev.classList.add('open');
+    } else { sub.classList.add('hide'); chev.classList.remove('open') }
+  };
+}
+function paintTree(){
+  Array.prototype.forEach.call($('tree').querySelectorAll('.tnode'),function(n){
+    if(n.dataset.path) n.classList.toggle('cur',n.dataset.path===CUR);
+  });
 }
 function paintTabs(){
   var base=CUR.split('/')[1]&&('/'+CUR.split('/')[1]);
@@ -157,7 +218,7 @@ var ICO_DIR='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#e8c268" st
 var ICO_FILE='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#8b95a5" stroke-width="2"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>';
 
 function render(){
-  paintTabs(); crumbs(); $('rows').innerHTML=''; $('empty').style.display='none';
+  paintTabs(); crumbs(); paintTree(); $('rows').innerHTML=''; $('empty').style.display='none';
   fetch(api+'?op=list&dir='+encodeURIComponent(CUR)+'&tok='+TOK).then(function(r){return r.json()}).then(function(j){
     if(!j.ok){$('rows').innerHTML='<tr><td class="empty">'+esc(j.err)+'</td></tr>';return}
     var n=0, tb=$('rows');
@@ -192,15 +253,15 @@ function hx(s){s=unescape(encodeURIComponent(s));var o='';for(var i=0;i<s.length
 function dl(n){location.href='dl.cgi?file='+hx(join(n))+'&tok='+TOK}
 function delPath(n,isdir){
   if(!confirm('Delete '+n+'?'+(isdir?' (and everything inside)':'')))return;
-  post({op:'delete',path:join(n)},function(j){j.ok?render():alert(j.err)});
+  post({op:'delete',path:join(n)},function(j){j.ok?(treeRoot(),render()):alert(j.err)});
 }
 function renamePrompt(n){
   var nn=prompt('Rename to:',n); if(!nn||nn===n)return;
-  post({op:'rename',from:join(n),to:nn},function(j){j.ok?render():alert(j.err)});
+  post({op:'rename',from:join(n),to:nn},function(j){j.ok?(treeRoot(),render()):alert(j.err)});
 }
 function mkdirPrompt(){
   var n=prompt('New folder name:'); if(!n)return;
-  post({op:'mkdir',dir:CUR,name:n},function(j){j.ok?render():alert(j.err)});
+  post({op:'mkdir',dir:CUR,name:n},function(j){j.ok?(treeRoot(),render()):alert(j.err)});
 }
 function pick(){$('fileInput').click()}
 $('fileInput').onchange=function(){enqueue(this.files); this.value=''};

@@ -97,6 +97,12 @@ def build(variant: str, include_media: bool):
         add_file(dst, "./nasfull/libuniversalchardet.so", os.path.join(BASE, "binaries", "libuniversalchardet.so"), 0o644)
         add_file(dst, "./nasfull/mt-daapd-admin-root/index.html", os.path.join(BASE, "binaries", "mt-daapd-admin-root", "index.html"), 0o644)
 
+    # nasfile web file manager -> /usr/webroot/nasfile (served by lighttpd)
+    webdir = os.path.join(BASE, "webapp", "nasfile")
+    for fn, mode in [("index.php", 0o644), ("api.php", 0o644),
+                     ("up.cgi", 0o755), ("dl.cgi", 0o755), ("hexdec.awk", 0o644)]:
+        add_file(dst, "./usr/webroot/nasfile/" + fn, os.path.join(webdir, fn), mode)
+
     dst.close()
     tar_data = out_tar.getvalue()
 
@@ -133,7 +139,8 @@ def build(variant: str, include_media: bool):
     rt = d.decompress(img[128:])
     assert rt == tar_data, "roundtrip mismatch"
     names = {m.name for m in tarfile.open(fileobj=io.BytesIO(rt))}
-    for req in ["./nasfull/smbd", "./nasfull/nmbd", "./root/script/nasfull.sh", "./init/rcS", "./bin/busybox"]:
+    for req in ["./nasfull/smbd", "./nasfull/nmbd", "./root/script/nasfull.sh", "./init/rcS",
+                "./bin/busybox", "./usr/webroot/nasfile/index.php", "./usr/webroot/nasfile/up.cgi"]:
         assert req in names, f"missing {req}"
     if include_media:
         for req in ["./nasfull/mt-daapd", "./nasfull/ushare"]:

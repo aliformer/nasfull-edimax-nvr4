@@ -283,7 +283,15 @@ function uploadChunks(f,idx,row){
   xhr.send(blob);
 }
 
-<?php if ($logged) echo 'startApp();'; ?>
+function boot(){
+  /* page reloaded with a live server-side session: fetch tok+roots first */
+  fetch(api+'?op=whoami').then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){$('app').style.display='none';$('loginView').style.display='flex';return}
+    TOK=j.tok; ROOTS=j.roots; $('whoami').textContent=j.user; startApp();
+  }).catch(function(){$('app').style.display='none';$('loginView').style.display='flex'});
+}
+<?php if ($logged) echo 'boot();'; ?>
+
 </script>
 </body>
 </html>

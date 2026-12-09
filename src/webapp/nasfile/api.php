@@ -78,12 +78,12 @@ function logged_in() {
 }
 function require_login() {
     if (!logged_in()) json_fail('not logged in');
-    /* lightweight CSRF token for state-changing ops */
+    /* lightweight CSRF token for state-changing ops; whoami bootstraps it */
+    $op = isset($_POST['op']) ? $_POST['op'] : (isset($_GET['op']) ? $_GET['op'] : '');
+    if ($op === 'whoami' || $op === 'logout') return;
     $t = md5(session_id());
-    if (isset($_POST['op']) || isset($_GET['op'])) {
-        $got = isset($_POST['tok']) ? $_POST['tok'] : (isset($_GET['tok']) ? $_GET['tok'] : '');
-        if ($got !== $t) json_fail('bad token');
-    }
+    $got = isset($_POST['tok']) ? $_POST['tok'] : (isset($_GET['tok']) ? $_GET['tok'] : '');
+    if ($got !== $t) json_fail('bad token');
 }
 
 /* ---------------- path helpers ---------------------------------------- */

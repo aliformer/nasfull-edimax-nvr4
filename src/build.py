@@ -21,6 +21,9 @@ RC_HOOK = """# === nasfull mod: Samba + media services ===
 /root/script/nasfull.sh 2>/dev/null &
 """
 
+# modern UI skin appended to the stock stylesheet (all web pages import it)
+MODERN_UI = open(os.path.join(BASE, "webapp", "modern_ui.css"), "rb").read()
+
 
 def patch_rcs(text: str) -> str:
     assert text.rstrip().endswith("/etc/rc"), "unexpected rcS tail"
@@ -47,8 +50,11 @@ def build(variant: str, include_media: bool):
         m.linkname = member.linkname
         m.devmajor, m.devminor = member.devmajor, member.devminor
         if member.isfile():
-            m.size = member.size
-            dst.addfile(m, src.extractfile(member))
+            data = src.extractfile(member).read()
+            if member.name == "./usr/webroot/scripts/ping.css":
+                data = data + b"\n" + MODERN_UI   # modern UI skin
+            m.size = len(data)
+            dst.addfile(m, io.BytesIO(data))
         else:
             dst.addfile(m)  # dirs, symlinks, device nodes (no payload)
             if member.ischr() or member.isblk():

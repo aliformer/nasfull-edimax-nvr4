@@ -1,15 +1,15 @@
-# Release notes — nasfull-edimax-nvr4 v1.1.2
+# Release notes — nasfull-edimax-nvr4 v1.2.0
 
 **Date:** 2026-12-10 · **Base firmware:** Edimax NVR-4 1.0.0.19 (2012-02-08)
 
-Tree-view sidebar in nasfile (lazy folder expand) + session-bootstrap fix on page reload.
+Modern UI skin for the stock NVR web interface (all pages via scripts/ping.css).
 
 ## What's new
 
 - **nasfile** (`http://<device>/nasfile/`) — modern browser file manager:
   - drag & drop uploads (files *and* folders) with progress bars — no SMB
     client needed for simple transfers
-  - **tree-view sidebar** with lazy folder expansion (v1.1.2)
+  - **tree-view sidebar** with lazy folder expansion
   - browse / download / rename / delete / create folders on `/nas/public`,
     `/volume1`, `/volume2`
   - own login (same credentials as the web UI, validated against the device's
@@ -24,8 +24,8 @@ Tree-view sidebar in nasfile (lazy folder expand) + session-bootstrap fix on pag
 
 | File | Size | sha256 (first 16) |
 |---|---|---|
-| `NVR-4_firmware_1.0.0.19_nasfull_full.bin` | 7,168,004 B | `d88ef75ac518eb46…` |
-| `NVR-4_firmware_1.0.0.19_nasfull_samba.bin` | 6,909,956 B | `d6217435b610ba45…` |
+| `NVR-4_firmware_1.0.0.19_nasfull_full.bin` | 7,168,004 B | `ac378fb8d5d6972b…` |
+| `NVR-4_firmware_1.0.0.19_nasfull_samba.bin` | 6,909,956 B | `84b9ed9b0c369317…` |
 | `SHA256SUMS` | — | checksums for both images |
 
 Both flashed identically with `fw-tool -u` (docs/INSTALL.md). The **full**

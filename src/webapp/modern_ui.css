@@ -1,0 +1,78 @@
+/* =====================================================================
+   nasfull modern UI skin — appended to /usr/webroot/scripts/ping.css
+   Restyles the stock NVR web UI (all pages import ping.css -> base.css).
+   Appended rules win the cascade over base.css; layout geometry is kept.
+   ===================================================================== */
+
+body{
+  background:#f3f5f9 !important;
+  background-image:none !important;
+  color:#20293a !important;
+  font-family:-apple-system,'Segoe UI',Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif !important;
+  -webkit-font-smoothing:antialiased;
+}
+td,th,p,div,span,label,li,input,select,textarea,button{
+  font-family:-apple-system,'Segoe UI',Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif !important;
+}
+td,th,p,div,span,label,li{
+  color:#20293a;
+}
+table{ background:transparent !important; }
+
+/* form controls */
+input,select,textarea{
+  background:#ffffff !important;
+  color:#20293a !important;
+  border:1px solid #cfd7e3 !important;
+  border-radius:7px !important;
+  padding:5px 8px !important;
+  font-size:13px !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.05) !important;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#2563eb !important;
+  box-shadow:0 0 0 3px rgba(37,99,235,.15) !important;
+}
+input[type=button],input[type=submit],button{
+  background:#2563eb !important;
+  color:#ffffff !important;
+  border:0 !important;
+  border-radius:8px !important;
+  padding:6px 14px !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  cursor:pointer;
+  box-shadow:0 1px 3px rgba(16,24,40,.18) !important;
+}
+input[type=button]:hover,input[type=submit]:hover,button:hover{ background:#1d4ed8 !important; }
+input[type=button]:active,input[type=submit]:active,button:active{ background:#1e40af !important; }
+
+/* links */
+a:link,a:visited{ color:#2563eb !important; text-decoration:none !important; }
+a:hover{ color:#1d4ed8 !important; text-decoration:underline !important; }
+
+/* separators */
+hr{ border:0 !important; border-top:1px solid #e3e8f0 !important; height:0 !important; }
+
+/* muted text helpers used by stock pages */
+.style8,.style2{ color:#64748b !important; }
+.count{ color:#2563eb !important; font-family:inherit !important; }
+
+/* note boxes */
+p.note,p.note2,span.note{
+  background:#fff8e7 !important;
+  border:1px solid #f3cd7e !important;
+  color:#8a5a00 !important;
+  border-radius:8px !important;
+  padding:6px 10px !important;
+}
+
+/* login card: kill the photo background, render a clean card */
+table[background]{
+  background:none !important;
+  background-color:#ffffff !important;
+  border:1px solid #e3e8f0 !important;
+  border-radius:16px !important;
+  box-shadow:0 12px 32px rgba(16,24,40,.10) !important;
+}

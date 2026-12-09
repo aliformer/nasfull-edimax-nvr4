@@ -1,8 +1,8 @@
-# Release notes — nasfull-edimax-nvr4 v1.2.0
+# Release notes — nasfull-edimax-nvr4 v1.3.0
 
 **Date:** 2026-12-10 · **Base firmware:** Edimax NVR-4 1.0.0.19 (2012-02-08)
 
-Modern UI skin for the stock NVR web interface (all pages via scripts/ping.css).
+Image-free navigation: text tab bar + breadcrumb replace the stock GIF header/menu (top.php).
 
 ## What's new
 
@@ -24,8 +24,8 @@ Modern UI skin for the stock NVR web interface (all pages via scripts/ping.css).
 
 | File | Size | sha256 (first 16) |
 |---|---|---|
-| `NVR-4_firmware_1.0.0.19_nasfull_full.bin` | 7,168,004 B | `ac378fb8d5d6972b…` |
-| `NVR-4_firmware_1.0.0.19_nasfull_samba.bin` | 6,909,956 B | `84b9ed9b0c369317…` |
+| `NVR-4_firmware_1.0.0.19_nasfull_full.bin` | 7,168,004 B | `2bd869ce6428e6b6…` |
+| `NVR-4_firmware_1.0.0.19_nasfull_samba.bin` | 6,909,956 B | `d14bdb6ac609667c…` |
 | `SHA256SUMS` | — | checksums for both images |
 
 Both flashed identically with `fw-tool -u` (docs/INSTALL.md). The **full**

@@ -25,7 +25,7 @@ conventions at runtime — no source rebuild required.
 
 | Service | Details |
 |---|---|
-| **Modern web UI** | the stock camera/storage pages restyled via scripts/ping.css (v1.2.0) |
+| **Modern web UI** | stock pages restyled (scripts/ping.css) + text tab nav & breadcrumb replacing the GIF header (top.php), v1.3.0 |
 | **nasfile file manager** | `/nasfile/` — drag & drop, tree view, chunked uploads (v1.1.0+) |
 | **Samba 3.0.20** (smbd/nmbd) | Ports 139/445, guest + user shares, web-UI managed (`confrenew.php` regeneration), correct file sizes and byte-exact transfers |
 | **smbpasswd** | Boot-time sync of web-UI users (`/nas/conf/user.conf`) into the Samba account database |

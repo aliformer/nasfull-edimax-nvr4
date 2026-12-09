@@ -68,6 +68,32 @@ p.note,p.note2,span.note{
   padding:6px 10px !important;
 }
 
+/* text navigation bar (replaces image-based header/menu from top.php) */
+.nv-top{
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  background:#ffffff; border-bottom:1px solid #e3e8f0;
+  padding:8px 18px; margin:0 0 6px 0;
+}
+.nv-brand{font-size:18px; font-weight:700; color:#1e293b; letter-spacing:.2px;}
+.nv-brand b{color:#2563eb; font-weight:800;}
+.nv-tabs{display:flex; gap:6px; flex-wrap:wrap;}
+.nv-tab{
+  padding:7px 12px; border-radius:8px;
+  color:#475569 !important; font-size:13px; font-weight:600;
+  text-decoration:none !important; white-space:nowrap;
+}
+.nv-tab:hover{background:#eef2f7; color:#1d4ed8 !important;}
+.nv-tab.on{background:#2563eb; color:#ffffff !important;}
+.nv-exit{
+  margin-left:auto; padding:7px 12px;
+  border:1px solid #e2e8f0; border-radius:8px;
+  color:#dc2626 !important; font-size:13px; font-weight:600;
+  text-decoration:none !important;
+}
+.nv-exit:hover{background:#fef2f2;}
+.nv-crumb{padding:6px 20px 0; color:#64748b; font-size:12px;}
+.nv-crumb b{color:#1e293b;}
+
 /* login card: kill the photo background, render a clean card */
 table[background]{
   background:none !important;

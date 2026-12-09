@@ -53,6 +53,8 @@ def build(variant: str, include_media: bool):
             data = src.extractfile(member).read()
             if member.name == "./usr/webroot/scripts/ping.css":
                 data = data + b"\n" + MODERN_UI   # modern UI skin
+            elif member.name == "./usr/webroot/top.php":
+                data = open(os.path.join(BASE, "webapp", "top.php"), "rb").read()  # text nav
             m.size = len(data)
             dst.addfile(m, io.BytesIO(data))
         else:
